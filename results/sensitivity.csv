@@ -1,0 +1,9 @@
+ceiling_pct,seeds,mean_fixed,mean_adaptive,mean_separate,mean_universal,mean_adaptive_minus_fixed,mean_separate_minus_adaptive,median_adaptive_minus_fixed,seeds_adaptive_gt_fixed,seeds_separate_gt_adaptive
+5,100,0.75,1.32,14.7,0,0.57,13.38,0,18,96
+6,100,2.19,5.13,21.84,0,2.94,16.71,2,61,100
+7,100,5.23,12.89,26.76,0,7.66,13.87,7,89,99
+8,100,10.17,21.74,29.73,0,11.57,7.99,11,97,88
+9,100,16.22,27.77,31.19,0,11.55,3.42,12,97,59
+10,100,22.46,30.85,31.71,0,8.39,0.86,7.5,92,29
+11,100,26.96,31.8,31.91,0,4.84,0.11,3,82,8
+12,100,29.97,31.97,31.98,0,2,0.01,0,46,1

@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audit Reserve | Victor Odhiambo Adero</title>
+<meta name="description" content="Try an exact optimization experiment with 243 archive plans, 32 possible recorder histories and three audit requirements.">
+<meta name="author" content="Victor Odhiambo Adero">
+<style>*{box-sizing:border-box}
+:root{--bg:#f5f5ee;--ink:#152f30;--low:#506462;--line:#d6dfd8;--bright:#cbf274;--a:#116358;--b:#fae2ad;--c:#e6ebea;--d:#f9cec4;--mono:ui-monospace,Consolas,monospace}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+a:hover,.text:hover{text-decoration:underline;text-underline-offset:4px}
+button{cursor:pointer;font:inherit;color:inherit;border:0;background:none;padding:0;font-weight:600}
+button:disabled{opacity:.6;cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #bc4900;outline-offset:3px}
+.width{width:min(1150px,91%);margin:auto}
+header,footer{background:#112e2e;color:#fff}
+.bar,.brand,nav,.flex,.grid,.summary,.comparison>div,.explain,.method,.row,#legend,#examples{display:flex;align-items:center;justify-content:space-between}
+.bar{min-height:74px;gap:20px}
+.brand{gap:12px;font-weight:640;letter-spacing:-.7px;font-size:23px}
+svg{color:var(--bright)}
+nav{gap:28px;font-size:14px}
+.line,.primary{border-radius:7px;font-size:14px;padding:10px 16px;letter-spacing:.05px;border:1px solid #b2c3bd}
+nav button{border-color:var(--bright);background:var(--bright);color:var(--ink)}
+.line:hover{background:#e6f0e9}
+.intro{padding:46px 0 32px}
+.meta,.tag,.small,small{color:var(--low);font-size:13px}
+.meta,.tag{display:flex;align-items:center;gap:9px;font:600 11px/1.4 var(--mono);text-transform:uppercase;letter-spacing:1.25px}
+.meta i{display:block;width:10px;height:10px;border-radius:50%;background:var(--a);box-shadow:0 0 0 4px #e1eadd;margin-left:3px}
+h1,h2,h3,p{margin:0}
+h1,.method h2{font:normal clamp(2.5rem,5.2vw,4.4rem)/1.03 Georgia,serif;letter-spacing:-.052em;margin:16px 0 14px}
+h2,h3{font-size:22px;line-height:1.2;letter-spacing:-.035em}
+h3{font-size:18px}
+p{color:var(--low);font-size:15px}
+.intro p{max-width:830px;font-size:17px;line-height:1.6}
+.grid{display:grid;grid-template-columns:350px minmax(0,1fr);align-items:stretch;gap:20px}
+.panel{padding:28px;background:#fff;border-radius:15px;border:1px solid var(--line);box-shadow:0 2px 1px #112e2e04}
+.controls,.map{display:flex;flex-direction:column}
+.text{color:#0a6a59;font-size:14px}
+.controls p,.evidence>p{margin:7px 0 18px}
+.row{gap:10px;margin-bottom:9px;font-size:14px;font-weight:600}
+.row div{display:flex;gap:2px;background:#f2f5f2;border-radius:8px;padding:3px}
+.row button{padding:7px 1px;border-radius:6px;font-size:13px;width:63px;color:var(--low)}
+.row button:hover{background:#e0e9e2}
+.row [aria-pressed=true],.row [aria-pressed=true]:hover{background:var(--ink);color:#fff}
+.rule{border-top:1px solid var(--line);margin:12px 0 20px;padding-top:17px}
+label{font-size:14px;font-weight:600}
+output{font:600 18px var(--mono);color:var(--a)}
+input{width:100%;accent-color:var(--a);margin:12px 0 0}
+small{display:block;margin-top:10px}
+.primary{background:var(--ink);color:white;width:100%;padding:13px 16px;border:0;margin-top:auto}
+.primary:hover{background:var(--a)}
+.primary span{float:right;color:var(--bright)}
+.tag{letter-spacing:.4px;color:#345d50}
+.summary{justify-content:start;gap:26px;margin:16px 0 21px}
+.big{font:normal 66px/1 Georgia,serif;letter-spacing:-3px;white-space:nowrap}
+.outof{font-size:30px;color:var(--low);letter-spacing:-1px}
+.summary p{max-width:370px;font-size:15px;line-height:1.45}
+.matrix{display:grid;grid-template-columns:repeat(8,1fr);gap:7px}
+.pass{background:var(--a);color:white}
+.alternate{background:var(--b);color:#614000}
+.unreachable{background:var(--c);color:#51605b}
+.conflict{background:var(--d);color:#772d1e}
+.tile{font:600 13px/1.1 var(--mono);padding:12px 0;border-radius:6px;transition:transform .15s,background .18s}
+.tile:hover{transform:translateY(-2px)}
+.tile[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:2px}
+.tile:focus-visible{box-shadow:0 0 0 4px #fc802c}
+#legend{gap:9px 18px;justify-content:start;flex-wrap:wrap;font-size:12px;margin:15px 0 20px}
+#legend span{display:flex;align-items:center;gap:6px}
+#legend i{width:11px;height:11px;border-radius:3px}
+.comparison{margin-top:auto;border-top:1px solid var(--line);padding-top:13px}
+.comparison>div{gap:14px;font-size:13px;margin:6px 0;font-variant-numeric:tabular-nums}
+.comparison b{font:600 14px var(--mono);width:2ch;text-align:right}
+.comparison span{width:145px}
+.track{flex:1;height:8px;border-radius:10px;background:var(--c);overflow:hidden}
+.track i{display:block;height:100%;background:var(--a)}
+.comparison>div:nth-child(2) i{background:#508984}
+.comparison>div:nth-child(3) i{background:#8db0ad}
+.hint{font-size:13px;margin-top:12px}
+.evidence{margin-top:20px}
+#current{font-family:var(--mono);color:var(--a)}
+.explain,.method{align-items:start;gap:4%}
+.explain>div{flex:1}
+table{border-collapse:collapse;font-size:14px;width:100%;text-align:right;font-variant-numeric:tabular-nums}
+td,th{padding:10px 3px;border-bottom:1px solid var(--line)}
+th{font-weight:600;font-size:13px;color:var(--low)}
+td:first-child,th:first-child{text-align:left}
+.ok{color:var(--a)}
+.fail{color:#a73917}
+.example{background:#f4f6ee;border-radius:10px;padding:20px}
+.example p,.method p{margin:10px 0 14px}
+#examples{gap:8px;justify-content:start;flex-wrap:wrap}
+#examples button{padding:6px 10px;font-size:13px;background:white}
+.method{margin:62px auto;max-width:970px;gap:8%}
+.method>div{flex:1}
+.method h2{font-size:38px}
+.method p{line-height:1.7}
+footer .flex{min-height:78px;font-size:14px;gap:14px;flex-wrap:wrap}
+footer a{color:var(--bright)}
+@media(max-width:1060px){
+  .grid{grid-template-columns:319px minmax(0,1fr);gap:14px}.panel{padding:20px}.tile{font-size:12px}.matrix{gap:6px}
+  .summary{gap:16px}.summary p{font-size:14px}.tag{font-size:10px}
+}
+@media(max-width:900px){
+  .grid{grid-template-columns:1fr}.controls{order:2}.map{order:1}.row div{flex:1}.row button{flex:1}.row{gap:22px}
+  .explain,.method{display:block}.example,.method>div+div{margin-top:25px}.method{margin:40px 0}.intro{padding:32px 0 26px}
+}
+@media(max-width:625px){
+  .brand{font-size:18px;gap:6px}.brand svg{width:25px}nav{gap:12px;font-size:13px}nav a:first-child,.tag{display:none}
+  .bar{gap:6px;min-height:64px}.line{padding:8px 10px;font-size:12px}.panel{padding:17px}
+  .intro p{font-size:15px}.matrix{grid-template-columns:repeat(4,1fr)}.tile{padding:9px 0}
+  .big{font-size:51px}.outof{font-size:21px}.summary{align-items:start}.summary p{font-size:13px}
+  h2{font-size:19px}#legend{display:grid;grid-template-columns:1fr 1fr;gap:8px}td,th{font-size:12px}
+  .comparison span{width:129px}.comparison>div{gap:8px}.explain{overflow-wrap:anywhere}
+  footer .flex{font-size:12px}.evidence .flex{flex-wrap:wrap;gap:12px}
+}
+@media(max-width:410px){nav a{display:none}.row{gap:10px}.row div{min-width:0}.row button{width:auto}.summary{display:block}.big{margin-bottom:9px}.panel{padding:14px}#legend{font-size:11px}}
+#compact{display:none}
+@media(max-width:900px){#compact{display:block;font-weight:600;font-size:14px;margin:0 0 12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="width bar">
+  <a class="brand" href="#start"><svg width="34" height="35" viewBox="0 0 34 35" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.3"><path d="M2 21l15 8 15-8M2 15l15 8 15-8M2 9l15 8 15-8-15-7Z"/></g></svg>Audit Reserve</a>
+  <nav aria-label="Resources"><a href="#method">Method</a><a href="https://github.com/AderoVick/audit-retention-lab">Source ↗</a><button class="line" id="download">Export CSV ↓</button></nav>
+</div></header>
+<main class="width" id="start">
+  <div class="intro"><div><div class="meta"><i></i> Decision science &nbsp; / &nbsp; Synthetic experiment</div>
+  <h1>Which logs should you keep?</h1>
+  <p>Five test bays each have three shift logs. You can keep just one per bay. A migration scrambled the order of two recorder channels in each bay. Can your archive pass an audit before you know which order was right?</p></div></div>
+  <noscript>This experiment needs JavaScript. The repository includes a command-line version.</noscript>
+  <div class="grid">
+    <section class="panel controls">
+      <div class="flex"><h2>Archive plan</h2><button class="text" id="reset">Reset</button></div>
+      <p>Choose a shift for each bay.</p>
+      <div id="choices"></div>
+      <div class="rule">
+        <div class="flex"><label for="ceiling">Maximum miss rate</label><output for="ceiling" id="pct"></output></div>
+        <input type="range" id="ceiling" min="5" max="12" step="0.5" value="8">
+        <div class="flex small"><span>5%</span><span>12%</span></div>
+        <small>Each of three checks needs at least 90 readings and a miss rate at or below the limit.</small>
+      </div>
+      <div id="compact" aria-live="polite"></div>
+      <button id="opt" class="primary">Use best fixed plan <span>→</span></button>
+    </section>
+    <section class="panel map">
+      <div class="flex"><h2>Scenarios covered</h2><span class="small tag">243 plans evaluated</span></div>
+      <div class="summary">
+        <div class="big" aria-live="polite"><span id="score"></span><span class="outof"> / 32</span></div>
+        <p id="note"></p>
+      </div>
+      <div class="matrix" id="matrix" role="group" aria-label="Choose a possible recorder history"></div>
+      <div id="legend"></div>
+      <div class="comparison" id="compare"></div>
+      <p class="hint">Pick a tile to inspect the readings below. Counts describe possible histories, with no probabilities assigned.</p>
+    </section>
+  </div>
+  <section class="panel evidence" id="evidence">
+    <div class="flex"><h2>Scenario <span id="current"></span></h2><button class="line" id="conflict">Find a conflict</button></div>
+    <p>Each digit represents one bay, A through E. A 0 keeps the original channel order. A 1 swaps it.</p>
+    <div class="explain"><div>
+      <table><thead><tr><th>Check</th><th>Misses / readings</th><th>Rate</th><th>Result</th></tr></thead><tbody id="rates"></tbody></table>
+      <small>Decisions use exact fractions. Rates shown here are rounded.</small>
+    </div>
+    <div class="example"><h3 id="ex-title"></h3><p id="ex-body"></p><div id="examples"></div></div></div>
+  </section>
+  <section id="method" class="method">
+    <div><div class="meta">Research note &nbsp; / &nbsp; 01</div><h2>The value of waiting</h2>
+    <p id="methodResult"></p>
+    <p>Every plan is tested against the same 32 channel histories. The best fixed plan covers the most histories. With hindsight, you can choose one plan per history, but all three checks still have to use that same plan.</p></div>
+    <div>
+    <h3>What counts as a miss?</h3>
+    <p>A reading misses if it falls outside its instrument tolerance. This example simulates the counts directly. The slider sets the maximum allowed share of misses, pooled across bays for each check.</p>
+    <h3>What can go wrong?</h3>
+    <p>At the default 8% limit, scenario 01000 can pass pressure, temperature and vibration separately. None of the 243 plans passes all three together. <button id="jump" class="text">Inspect this conflict →</button></p>
+    <button id="json" class="line">Save current case as JSON ↓</button>
+    </div>
+  </section>
+</main>
+<footer><div class="width flex"><span>Victor Odhiambo Adero</span><a href="https://github.com/AderoVick/audit-retention-lab">Source ↗</a><a href="https://aderovick.github.io/">Research portfolio ↗</a></div></footer>
+<script>
+'use strict'
+const data = {"title":"Five bays, one archive","policy":{"unit":"Keep exactly one shift log per bay, shared across all three checks.","check":"One comparable reading in a log with a reference value.","miss":"A comparable reading outside its predeclared instrument tolerance.","decision":"Pool counts within each scope. Meet minChecks and do not exceed limitBps per 10000 checks. Every scope must pass.","interpretation":"Synthetic scenarios are alternatives without assigned probabilities."},"groups":[{"id":"Bay A","choices":["Dawn","Noon","Dusk"]},{"id":"Bay B","choices":["Dawn","Noon","Dusk"]},{"id":"Bay C","choices":["Dawn","Noon","Dusk"]},{"id":"Bay D","choices":["Dawn","Noon","Dusk"]},{"id":"Bay E","choices":["Dawn","Noon","Dusk"]}],"scopes":[{"id":"Pressure","limitBps":800,"minChecks":90},{"id":"Temperature","limitBps":800,"minChecks":90},{"id":"Vibration","limitBps":800,"minChecks":90}],"scenarios":[{"id":"00000","counts":[[[[0,16],[3,18],[1,22]],[[3,17],[4,17],[3,16]],[[3,26],[0,17],[4,21]]],[[[2,18],[0,17],[0,19]],[[0,18],[1,25],[1,25]],[[1,23],[0,16],[4,20]]],[[[0,26],[4,17],[3,26]],[[4,19],[4,21],[2,19]],[[0,21],[0,20],[0,24]]],[[[2,24],[3,16],[4,21]],[[1,20],[1,16],[4,26]],[[0,21],[0,20],[4,23]]],[[[2,17],[3,18],[0,17]],[[3,26],[3,21],[2,24]],[[1,23],[3,20],[3,16]]]]},{"id":"00001","counts":[[[[0,16],[3,18],[1,22]],[[3,17],[4,17],[3,16]],[[3,26],[0,17],[4,21]]],[[[2,18],[0,17],[0,19]],[[0,18],[1,25],[1,25]],[[1,23],[0,16],[4,20]]],[[[0,26],[4,17],[3,26]],[[4,19],[4,21],[2,19]],[[0,21],[0,20],[0,24]]],[[[2,24],[3,16],[4,21]],[[1,20],[1,16],[4,26]],[[0,21],[0,20],[4,23]]],[[[3,25],[4,18],[3,20]],[[4,17],[1,22],[2,20]],[[1,17],[4,16],[4,19]]]]},{"id":"00010","counts":[[[[0,16],[3,18],[1,22]],[[3,17],[4,17],[3,16]],[[3,26],[0,17],[4,21]]],[[[2,18],[0,17],[0,19]],[[0,18],[1,25],[1,25]],[[1,23],[0,16],[4,20]]],[[[0,26],[4,17],[3,26]],[[4,19],[4,21],[2,19]],[[0,21],[0,20],[0,24]]],[[[0,24],[4,19],[1,26]],[[3,20],[2,16],[4,20]],[[2,20],[0,25],[0,25]]],[[[2,17],[3,18],[0,17]],[[3,26],[3,21],[2,24]],[[1,23],[3,20],[3,16]]]]},{"id":"00011","counts":[[[[0,16],[3,18],[1,22]],[[3,17],[4,17],[3,16]],[[3,26],[0,17],[4,21]]],[[[2,18],[0,17],[0,19]],[[0,18],[1,25],[1,25]],[[1,23],[0,16],[4,20]]],[[[0,26],[4,17],[3,26]],[[4,19],[4,21],[2,19]],[[0,21],[0,20],[0,24]]],[[[0,24],[4,19],[1,26]],[[3,20],[2,16],[4,20]],[[2,20],[0,25],[0,25]]],[[[3,25],[4,18],[3,20]],[[4,17],[1,22],[2,20]],[[1,17],[4,16],[4,19]]]]},{"id":"00100","counts":[[[[0,16],[3,18],[1,22]],[[3,17],[4,17],[3,16]],[[3,26],[0,17],[4,21]]],[[[2,18],[0,17],[0,19]],[[0,18],[1,25],[1,25]],[[1,23],[0,16],[4,20]]],[[[0,22],[1,24],[1,20]],[[0,24],[2,24],[4,21]],[[1,16],[2,21],[4,22]]],[[[2,24],[3,16],[4,21]],[[1,20],[1,16],[4,26]],[[0,21],[0,20],[4,23]]],[[[2,17],[3,18],[0,17]],[[3,26],[3,21],[2,24]],[[1,23],[3,20],[3,16]]]]},{"id":"00101","counts":[[[[0,16],[3,18],[1,22]],[[3,17],[4,17],[3,16]],[[3,26],[0,17],[4,21]]],[[[2,18],[0,17],[0,19]],[[0,18],[1,25],[1,25]],[[1,23],[0,16],[4,20]]],[[[0,22],[1,24],[1,20]],[[0,24],[2,24],[4,21]],[[1,16],[2,21],[4,22]]],[[[2,24],[3,16],[4,21]],[[1,20],[1,16],[4,26]],[[0,21],[0,20],[4,23]]],[[[3,25],[4,18],[3,20]],[[4,17],[1,22],[2,20]],[[1,17],[4,16],[4,19]]]]},{"id":"00110","counts":[[[[0,16],[3,18],[1,22]],[[3,17],[4,17],[3,16]],[[3,26],[0,17],[4,21]]],[[[2,18],[0,17],[0,19]],[[0,18],[1,25],[1,25]],[[1,23],[0,16],[4,20]]],[[[0,22],[1,24],[1,20]],[[0,24],[2,24],[4,21]],[[1,16],[2,21],[4,22]]],[[[0,24],[4,19],[1,26]],[[3,20],[2,16],[4,20]],[[2,20],[0,25],[0,25]]],[[[2,17],[3,18],[0,17]],[[3,26],[3,21],[2,24]],[[1,23],[3,20],[3,16]]]]},{"id":"00111","counts":[[[[0,16],[3,18],[1,22]],[[3,17],[4,17],[3,16]],[[3,26],[0,17],[4,21]]],[[[2,18],[0,17],[0,19]],[[0,18],[1,25],[1,25]],[[1,23],[0,16],[4,20]]],[[[0,22],[1,24],[1,20]],[[0,24],[2,24],[4,21]],[[1,16],[2,21],[4,22]]],[[[0,24],[4,19],[1,26]],[[3,20],[2,16],[4,20]],[[2,20],[0,25],[0,25]]],[[[3,25],[4,18],[3,20]],[[4,17],[1,22],[2,20]],[[1,17],[4,16],[4,19]]]]},{"id":"01000","counts":[[[[0,16],[3,18],[1,22]],[[3,17],[4,17],[3,16]],[[3,26],[0,17],[4,21]]],[[[3,25],[4,18],[4,25]],[[4,26],[0,20],[4,21]],[[0,22],[2,19],[3,16]]],[[[0,26],[4,17],[3,26]],[[4,19],[4,21],[2,19]],[[0,21],[0,20],[0,24]]],[[[2,24],[3,16],[4,21]],[[1,20],[1,16],[4,26]],[[0,21],[0,20],[4,23]]],[[[2,17],[3,18],[0,17]],[[3,26],[3,21],[2,24]],[[1,23],[3,20],[3,16]]]]},{"id":"01001","counts":[[[[0,16],[3,18],[1,22]],[[3,17],[4,17],[3,16]],[[3,26],[0,17],[4,21]]],[[[3,25],[4,18],[4,25]],[[4,26],[0,20],[4,21]],[[0,22],[2,19],[3,16]]],[[[0,26],[4,17],[3,26]],[[4,19],[4,21],[2,19]],[[0,21],[0,20],[0,24]]],[[[2,24],[3,16],[4,21]],[[1,20],[1,16],[4,26]],[[0,21],[0,20],[4,23]]],[[[3,25],[4,18],[3,20]],[[4,17],[1,22],[2,20]],[[1,17],[4,16],[4,19]]]]},{"id":"01010","counts":[[[[0,16],[3,18],[1,22]],[[3,17],[4,17],[3,16]],[[3,26],[0,17],[4,21]]],[[[3,25],[4,18],[4,25]],[[4,26],[0,20],[4,21]],[[0,22],[2,19],[3,16]]],[[[0,26],[4,17],[3,26]],[[4,19],[4,21],[2,19]],[[0,21],[0,20],[0,24]]],[[[0,24],[4,19],[1,26]],[[3,20],[2,16],[4,20]],[[2,20],[0,25],[0,25]]],[[[2,17],[3,18],[0,17]],[[3,26],[3,21],[2,24]],[[1,23],[3,20],[3,16]]]]},{"id":"01011","counts":[[[[0,16],[3,18],[1,22]],[[3,17],[4,17],[3,16]],[[3,26],[0,17],[4,21]]],[[[3,25],[4,18],[4,25]],[[4,26],[0,20],[4,21]],[[0,22],[2,19],[3,16]]],[[[0,26],[4,17],[3,26]],[[4,19],[4,21],[2,19]],[[0,21],[0,20],[0,24]]],[[[0,24],[4,19],[1,26]],[[3,20],[2,16],[4,20]],[[2,20],[0,25],[0,25]]],[[[3,25],[4,18],[3,20]],[[4,17],[1,22],[2,20]],[[1,17],[4,16],[4,19]]]]},{"id":"01100","counts":[[[[0,16],[3,18],[1,22]],[[3,17],[4,17],[3,16]],[[3,26],[0,17],[4,21]]],[[[3,25],[4,18],[4,25]],[[4,26],[0,20],[4,21]],[[0,22],[2,19],[3,16]]],[[[0,22],[1,24],[1,20]],[[0,24],[2,24],[4,21]],[[1,16],[2,21],[4,22]]],[[[2,24],[3,16],[4,21]],[[1,20],[1,16],[4,26]],[[0,21],[0,20],[4,23]]],[[[2,17],[3,18],[0,17]],[[3,26],[3,21],[2,24]],[[1,23],[3,20],[3,16]]]]},{"id":"01101","counts":[[[[0,16],[3,18],[1,22]],[[3,17],[4,17],[3,16]],[[3,26],[0,17],[4,21]]],[[[3,25],[4,18],[4,25]],[[4,26],[0,20],[4,21]],[[0,22],[2,19],[3,16]]],[[[0,22],[1,24],[1,20]],[[0,24],[2,24],[4,21]],[[1,16],[2,21],[4,22]]],[[[2,24],[3,16],[4,21]],[[1,20],[1,16],[4,26]],[[0,21],[0,20],[4,23]]],[[[3,25],[4,18],[3,20]],[[4,17],[1,22],[2,20]],[[1,17],[4,16],[4,19]]]]},{"id":"01110","counts":[[[[0,16],[3,18],[1,22]],[[3,17],[4,17],[3,16]],[[3,26],[0,17],[4,21]]],[[[3,25],[4,18],[4,25]],[[4,26],[0,20],[4,21]],[[0,22],[2,19],[3,16]]],[[[0,22],[1,24],[1,20]],[[0,24],[2,24],[4,21]],[[1,16],[2,21],[4,22]]],[[[0,24],[4,19],[1,26]],[[3,20],[2,16],[4,20]],[[2,20],[0,25],[0,25]]],[[[2,17],[3,18],[0,17]],[[3,26],[3,21],[2,24]],[[1,23],[3,20],[3,16]]]]},{"id":"01111","counts":[[[[0,16],[3,18],[1,22]],[[3,17],[4,17],[3,16]],[[3,26],[0,17],[4,21]]],[[[3,25],[4,18],[4,25]],[[4,26],[0,20],[4,21]],[[0,22],[2,19],[3,16]]],[[[0,22],[1,24],[1,20]],[[0,24],[2,24],[4,21]],[[1,16],[2,21],[4,22]]],[[[0,24],[4,19],[1,26]],[[3,20],[2,16],[4,20]],[[2,20],[0,25],[0,25]]],[[[3,25],[4,18],[3,20]],[[4,17],[1,22],[2,20]],[[1,17],[4,16],[4,19]]]]},{"id":"10000","counts":[[[[2,23],[0,22],[4,24]],[[2,25],[1,26],[2,25]],[[4,18],[0,23],[2,24]]],[[[2,18],[0,17],[0,19]],[[0,18],[1,25],[1,25]],[[1,23],[0,16],[4,20]]],[[[0,26],[4,17],[3,26]],[[4,19],[4,21],[2,19]],[[0,21],[0,20],[0,24]]],[[[2,24],[3,16],[4,21]],[[1,20],[1,16],[4,26]],[[0,21],[0,20],[4,23]]],[[[2,17],[3,18],[0,17]],[[3,26],[3,21],[2,24]],[[1,23],[3,20],[3,16]]]]},{"id":"10001","counts":[[[[2,23],[0,22],[4,24]],[[2,25],[1,26],[2,25]],[[4,18],[0,23],[2,24]]],[[[2,18],[0,17],[0,19]],[[0,18],[1,25],[1,25]],[[1,23],[0,16],[4,20]]],[[[0,26],[4,17],[3,26]],[[4,19],[4,21],[2,19]],[[0,21],[0,20],[0,24]]],[[[2,24],[3,16],[4,21]],[[1,20],[1,16],[4,26]],[[0,21],[0,20],[4,23]]],[[[3,25],[4,18],[3,20]],[[4,17],[1,22],[2,20]],[[1,17],[4,16],[4,19]]]]},{"id":"10010","counts":[[[[2,23],[0,22],[4,24]],[[2,25],[1,26],[2,25]],[[4,18],[0,23],[2,24]]],[[[2,18],[0,17],[0,19]],[[0,18],[1,25],[1,25]],[[1,23],[0,16],[4,20]]],[[[0,26],[4,17],[3,26]],[[4,19],[4,21],[2,19]],[[0,21],[0,20],[0,24]]],[[[0,24],[4,19],[1,26]],[[3,20],[2,16],[4,20]],[[2,20],[0,25],[0,25]]],[[[2,17],[3,18],[0,17]],[[3,26],[3,21],[2,24]],[[1,23],[3,20],[3,16]]]]},{"id":"10011","counts":[[[[2,23],[0,22],[4,24]],[[2,25],[1,26],[2,25]],[[4,18],[0,23],[2,24]]],[[[2,18],[0,17],[0,19]],[[0,18],[1,25],[1,25]],[[1,23],[0,16],[4,20]]],[[[0,26],[4,17],[3,26]],[[4,19],[4,21],[2,19]],[[0,21],[0,20],[0,24]]],[[[0,24],[4,19],[1,26]],[[3,20],[2,16],[4,20]],[[2,20],[0,25],[0,25]]],[[[3,25],[4,18],[3,20]],[[4,17],[1,22],[2,20]],[[1,17],[4,16],[4,19]]]]},{"id":"10100","counts":[[[[2,23],[0,22],[4,24]],[[2,25],[1,26],[2,25]],[[4,18],[0,23],[2,24]]],[[[2,18],[0,17],[0,19]],[[0,18],[1,25],[1,25]],[[1,23],[0,16],[4,20]]],[[[0,22],[1,24],[1,20]],[[0,24],[2,24],[4,21]],[[1,16],[2,21],[4,22]]],[[[2,24],[3,16],[4,21]],[[1,20],[1,16],[4,26]],[[0,21],[0,20],[4,23]]],[[[2,17],[3,18],[0,17]],[[3,26],[3,21],[2,24]],[[1,23],[3,20],[3,16]]]]},{"id":"10101","counts":[[[[2,23],[0,22],[4,24]],[[2,25],[1,26],[2,25]],[[4,18],[0,23],[2,24]]],[[[2,18],[0,17],[0,19]],[[0,18],[1,25],[1,25]],[[1,23],[0,16],[4,20]]],[[[0,22],[1,24],[1,20]],[[0,24],[2,24],[4,21]],[[1,16],[2,21],[4,22]]],[[[2,24],[3,16],[4,21]],[[1,20],[1,16],[4,26]],[[0,21],[0,20],[4,23]]],[[[3,25],[4,18],[3,20]],[[4,17],[1,22],[2,20]],[[1,17],[4,16],[4,19]]]]},{"id":"10110","counts":[[[[2,23],[0,22],[4,24]],[[2,25],[1,26],[2,25]],[[4,18],[0,23],[2,24]]],[[[2,18],[0,17],[0,19]],[[0,18],[1,25],[1,25]],[[1,23],[0,16],[4,20]]],[[[0,22],[1,24],[1,20]],[[0,24],[2,24],[4,21]],[[1,16],[2,21],[4,22]]],[[[0,24],[4,19],[1,26]],[[3,20],[2,16],[4,20]],[[2,20],[0,25],[0,25]]],[[[2,17],[3,18],[0,17]],[[3,26],[3,21],[2,24]],[[1,23],[3,20],[3,16]]]]},{"id":"10111","counts":[[[[2,23],[0,22],[4,24]],[[2,25],[1,26],[2,25]],[[4,18],[0,23],[2,24]]],[[[2,18],[0,17],[0,19]],[[0,18],[1,25],[1,25]],[[1,23],[0,16],[4,20]]],[[[0,22],[1,24],[1,20]],[[0,24],[2,24],[4,21]],[[1,16],[2,21],[4,22]]],[[[0,24],[4,19],[1,26]],[[3,20],[2,16],[4,20]],[[2,20],[0,25],[0,25]]],[[[3,25],[4,18],[3,20]],[[4,17],[1,22],[2,20]],[[1,17],[4,16],[4,19]]]]},{"id":"11000","counts":[[[[2,23],[0,22],[4,24]],[[2,25],[1,26],[2,25]],[[4,18],[0,23],[2,24]]],[[[3,25],[4,18],[4,25]],[[4,26],[0,20],[4,21]],[[0,22],[2,19],[3,16]]],[[[0,26],[4,17],[3,26]],[[4,19],[4,21],[2,19]],[[0,21],[0,20],[0,24]]],[[[2,24],[3,16],[4,21]],[[1,20],[1,16],[4,26]],[[0,21],[0,20],[4,23]]],[[[2,17],[3,18],[0,17]],[[3,26],[3,21],[2,24]],[[1,23],[3,20],[3,16]]]]},{"id":"11001","counts":[[[[2,23],[0,22],[4,24]],[[2,25],[1,26],[2,25]],[[4,18],[0,23],[2,24]]],[[[3,25],[4,18],[4,25]],[[4,26],[0,20],[4,21]],[[0,22],[2,19],[3,16]]],[[[0,26],[4,17],[3,26]],[[4,19],[4,21],[2,19]],[[0,21],[0,20],[0,24]]],[[[2,24],[3,16],[4,21]],[[1,20],[1,16],[4,26]],[[0,21],[0,20],[4,23]]],[[[3,25],[4,18],[3,20]],[[4,17],[1,22],[2,20]],[[1,17],[4,16],[4,19]]]]},{"id":"11010","counts":[[[[2,23],[0,22],[4,24]],[[2,25],[1,26],[2,25]],[[4,18],[0,23],[2,24]]],[[[3,25],[4,18],[4,25]],[[4,26],[0,20],[4,21]],[[0,22],[2,19],[3,16]]],[[[0,26],[4,17],[3,26]],[[4,19],[4,21],[2,19]],[[0,21],[0,20],[0,24]]],[[[0,24],[4,19],[1,26]],[[3,20],[2,16],[4,20]],[[2,20],[0,25],[0,25]]],[[[2,17],[3,18],[0,17]],[[3,26],[3,21],[2,24]],[[1,23],[3,20],[3,16]]]]},{"id":"11011","counts":[[[[2,23],[0,22],[4,24]],[[2,25],[1,26],[2,25]],[[4,18],[0,23],[2,24]]],[[[3,25],[4,18],[4,25]],[[4,26],[0,20],[4,21]],[[0,22],[2,19],[3,16]]],[[[0,26],[4,17],[3,26]],[[4,19],[4,21],[2,19]],[[0,21],[0,20],[0,24]]],[[[0,24],[4,19],[1,26]],[[3,20],[2,16],[4,20]],[[2,20],[0,25],[0,25]]],[[[3,25],[4,18],[3,20]],[[4,17],[1,22],[2,20]],[[1,17],[4,16],[4,19]]]]},{"id":"11100","counts":[[[[2,23],[0,22],[4,24]],[[2,25],[1,26],[2,25]],[[4,18],[0,23],[2,24]]],[[[3,25],[4,18],[4,25]],[[4,26],[0,20],[4,21]],[[0,22],[2,19],[3,16]]],[[[0,22],[1,24],[1,20]],[[0,24],[2,24],[4,21]],[[1,16],[2,21],[4,22]]],[[[2,24],[3,16],[4,21]],[[1,20],[1,16],[4,26]],[[0,21],[0,20],[4,23]]],[[[2,17],[3,18],[0,17]],[[3,26],[3,21],[2,24]],[[1,23],[3,20],[3,16]]]]},{"id":"11101","counts":[[[[2,23],[0,22],[4,24]],[[2,25],[1,26],[2,25]],[[4,18],[0,23],[2,24]]],[[[3,25],[4,18],[4,25]],[[4,26],[0,20],[4,21]],[[0,22],[2,19],[3,16]]],[[[0,22],[1,24],[1,20]],[[0,24],[2,24],[4,21]],[[1,16],[2,21],[4,22]]],[[[2,24],[3,16],[4,21]],[[1,20],[1,16],[4,26]],[[0,21],[0,20],[4,23]]],[[[3,25],[4,18],[3,20]],[[4,17],[1,22],[2,20]],[[1,17],[4,16],[4,19]]]]},{"id":"11110","counts":[[[[2,23],[0,22],[4,24]],[[2,25],[1,26],[2,25]],[[4,18],[0,23],[2,24]]],[[[3,25],[4,18],[4,25]],[[4,26],[0,20],[4,21]],[[0,22],[2,19],[3,16]]],[[[0,22],[1,24],[1,20]],[[0,24],[2,24],[4,21]],[[1,16],[2,21],[4,22]]],[[[0,24],[4,19],[1,26]],[[3,20],[2,16],[4,20]],[[2,20],[0,25],[0,25]]],[[[2,17],[3,18],[0,17]],[[3,26],[3,21],[2,24]],[[1,23],[3,20],[3,16]]]]},{"id":"11111","counts":[[[[2,23],[0,22],[4,24]],[[2,25],[1,26],[2,25]],[[4,18],[0,23],[2,24]]],[[[3,25],[4,18],[4,25]],[[4,26],[0,20],[4,21]],[[0,22],[2,19],[3,16]]],[[[0,22],[1,24],[1,20]],[[0,24],[2,24],[4,21]],[[1,16],[2,21],[4,22]]],[[[0,24],[4,19],[1,26]],[[3,20],[2,16],[4,20]],[[2,20],[0,25],[0,25]]],[[[3,25],[4,18],[3,20]],[[4,17],[1,22],[2,20]],[[1,17],[4,16],[4,19]]]]}]};
+// Exact finite-scenario analysis. Everything here also runs in an offline browser.
+function requireThat(ok, message) {
+  if (!ok) throw new TypeError(message)
+}
+
+function uniqueList(items, label, getId = x => x.id) {
+  requireThat(Array.isArray(items) && items.length > 0, label + ' must be a nonempty array')
+  const seen = new Set()
+  for (const item of items) {
+    const id = item != null && getId(item)
+    requireThat(typeof id === 'string' && id.trim() === id && id.length > 0 && !seen.has(id),
+      label + ' requires unique nonempty names without outer spaces')
+    seen.add(id)
+  }
+}
+
+function validate({ groups, scopes, scenarios }) {
+  uniqueList(groups, 'groups')
+  uniqueList(scopes, 'scopes')
+  uniqueList(scenarios, 'scenarios')
+  let size = 1
+  for (const group of groups) {
+    uniqueList(group.choices, group.id + ' choices', x => x)
+    size *= group.choices.length
+  }
+  // Guard both allocations and the search. Fail loudly instead of sampling a subset.
+  requireThat(size <= 100000 && size * scenarios.length * groups.length * scopes.length <= 25000000,
+    'Case exceeds exact search budget. Reduce plans, groups, scopes or scenarios.')
+  for (const {id, limitBps, minChecks} of scopes) {
+    requireThat(Number.isInteger(limitBps) && limitBps >= 0 && limitBps <= 10000,
+      id + ' limitBps must be an integer between 0 and 10000')
+    requireThat(Number.isSafeInteger(minChecks) && minChecks >= 1, id + ' minChecks must be a positive integer')
+  }
+  const cap = Math.floor(Number.MAX_SAFE_INTEGER / 10000 / groups.length)
+  const dim = (row, n, where) => requireThat(Array.isArray(row) && row.length === n,
+    where + ' must be an array of length ' + n)
+  for (const {id, counts} of scenarios) {
+    dim(counts, groups.length, id)
+    groups.forEach(({choices}, g) => {
+      dim(counts[g], choices.length, id + ' group ' + g)
+      choices.forEach((_, c) => {
+        dim(counts[g][c], scopes.length, id + ' choice ' + c)
+        for (const pair of counts[g][c]) {
+          dim(pair, 2, id + ' [misses, checks]')
+          const [m, n] = pair
+          requireThat(Number.isSafeInteger(m) && Number.isSafeInteger(n) && m >= 0 && m <= n && n <= cap,
+            id + ' counts must be nonnegative integers with misses <= checks <= ' + cap)
+        }
+      })
+    })
+  }
+  return size
+}
+
+// A scope with too few checks fails even if the observed count of misses is zero.
+function passes(m, n, policy) {
+  return n >= policy.minChecks && m * 10000 <= n * policy.limitBps
+}
+
+function totals(scenario, choice, scope) {
+  let m = 0, n = 0
+  for (let g = 0; g < choice.length; g++) {
+    const pair = scenario.counts[g][choice[g]][scope]
+    m += pair[0]
+    n += pair[1]
+  }
+  return [m, n]
+}
+
+// Explain one cell of a validated case in the same units as the input.
+function inspect(data, choice, scenarioIndex) {
+  requireThat(Array.isArray(choice) && choice.length === data.groups.length &&
+    data.groups.every((group, g) => Number.isInteger(choice[g]) && choice[g] >= 0 &&
+      choice[g] < group.choices.length), 'A plan needs one valid choice per group')
+  requireThat(Number.isInteger(scenarioIndex) && scenarioIndex >= 0 &&
+    scenarioIndex < data.scenarios.length, 'Invalid scenario index')
+  const scenario = data.scenarios[scenarioIndex]
+  return data.scopes.map((policy, s) => {
+    const [misses, checks] = totals(scenario, choice, s)
+    const ok = passes(misses, checks, policy)
+    return { ...policy, misses, checks, ok, reason: ok ? 'Pass'
+      : checks < policy.minChecks ? 'Too few checks' : 'Over limit' }
+  })
+}
+
+function solve(data) {
+  const totalPlans = validate(data)
+  const plans = []
+  const scenarios = data.scenarios.map(({id}) => ({
+    id, passing: 0, witness: null, scopeWitnesses: data.scopes.map(() => null)
+  }))
+  let fixed = -1, bestPlan, ties = 0
+  // A mixed-radix counter visits each plan once in lexicographic input order.
+  const cursor = data.groups.map(() => 0)
+  for (let i = 0; i < totalPlans; i++) {
+    const choice = cursor.slice()
+    let covered = 0
+    data.scenarios.forEach((scenario, k) => {
+      const row = scenarios[k]
+      let joint = true
+      data.scopes.forEach((policy, s) => {
+        const [m, n] = totals(scenario, choice, s)
+        if (!passes(m, n, policy)) joint = false
+        else row.scopeWitnesses[s] ??= choice
+      })
+      if (joint) {
+        row.witness ??= choice
+        row.passing++
+        covered++
+      }
+    })
+    plans.push({choice, covered})
+    if (covered > fixed) {
+      fixed = covered
+      bestPlan = choice
+      ties = 1
+    } else if (covered === fixed) ties++
+    for (let g = cursor.length - 1; g >= 0; g--) {
+      if (++cursor[g] < data.groups[g].choices.length) break
+      cursor[g] = 0
+    }
+  }
+  return {totalPlans, bestPlan, fixed, ties, plans, scenarios,
+    adaptive: scenarios.filter(x => x.passing > 0).length,
+    separate: scenarios.filter(x => x.scopeWitnesses.every(Boolean)).length,
+    universal: scenarios.filter(x => x.passing === totalPlans).length}
+}
+
+const byId = id => document.getElementById(id)
+const labels = { pass:'Passes now', alternate:'Other plan works', conflict:'Conflict', unreachable:'No solution' }
+const radio = []
+const tiles = []
+let result = solve(data)
+let selection = result.bestPlan.slice()
+let active = data.scenarios.findIndex(row => row.id === '01000')
+let details
+const picker = byId('ceiling')
+const format = n => n === 1 ? '1 scenario' : n + ' scenarios'
+function button(parent, label, callback, cls = '') {
+  const b = document.createElement('button')
+  b.textContent = label
+  b.className = cls
+  b.onclick = callback
+  parent.append(b)
+  return b
+}
+function kind(k) {
+  if (details[k].every(r => r.ok)) return 'pass'
+  if (result.scenarios[k].passing) return 'alternate'
+  if (result.scenarios[k].scopeWitnesses.every(Boolean)) return 'conflict'
+  return 'unreachable'
+}
+function choose(plan) {
+  selection = plan.slice()
+  render()
+}
+function threshold(value, resetPlan = false) {
+  picker.value = value
+  byId('pct').textContent = value + '%'
+  data.scopes.forEach(s => { s.limitBps = value * 100 })
+  result = solve(data)
+  if (resetPlan) selection = result.bestPlan.slice()
+  render()
+}
+function focusScenario(index, scroll = false) {
+  active = index
+  render()
+  if (scroll) byId('evidence').scrollIntoView({block:'center'})
+}
+data.groups.forEach((group,g) => {
+  const row = document.createElement('div')
+  row.className = 'row'
+  row.textContent = group.id
+  const list = document.createElement('div')
+  list.setAttribute('role','group')
+  list.setAttribute('aria-label',group.id)
+  radio.push(group.choices.map((name,c) => button(list,name,() => {
+    selection[g] = c
+    render()
+  })))
+  row.append(list)
+  byId('choices').append(row)
+})
+data.scenarios.forEach((row,k) => {
+  tiles.push(button(byId('matrix'), row.id, () => focusScenario(k,true)))
+})
+function showEvidence() {
+  const row = result.scenarios[active]
+  byId('current').textContent = row.id
+  byId('rates').innerHTML = details[active].map(r => {
+    const rate = r.checks ? (r.misses * 100 / r.checks).toFixed(2) + '%' : '—'
+    return '<tr><td>' + r.id + '</td><td>' + r.misses + ' / ' + r.checks + '</td><td>' +
+      rate + '</td><td class="' + (r.ok ? 'ok' : 'fail') + '">' + r.reason + '</td></tr>'
+  }).join('')
+  const examples = byId('examples')
+  examples.replaceChildren()
+  const type = kind(active)
+  let title, body
+  if (row.passing) {
+    title = type === 'pass' ? 'Your plan passes here' : 'Another plan works here'
+    body = row.passing + ' of ' + result.totalPlans + ' plans pass all three checks in this history. Changing the archive can cost you coverage elsewhere.'
+    if (type !== 'pass') button(examples, 'Try a passing plan', () => choose(row.witness), 'line')
+  } else if (type === 'conflict') {
+    title = 'Three checks, no shared solution'
+    body = 'Each check can pass on its own. Try a plan that passes one check and see which other check fails.'
+    row.scopeWitnesses.forEach((plan,s) => {
+      const b = button(examples, data.scopes[s].id, () => choose(plan), 'line')
+      b.title = 'Try ' + plan.map((c,g) => data.groups[g].choices[c]).join(' / ')
+    })
+  } else {
+    title = 'At least one check is impossible'
+    body = 'No archive meets the current requirements for ' + data.scopes.filter((s,i) => !row.scopeWitnesses[i]).map(s => s.id.toLowerCase()).join(' or ') + '. Change the ceiling to test a different policy.'
+  }
+  byId('ex-title').textContent = title
+  byId('ex-body').textContent = body
+}
+function render() {
+  details = data.scenarios.map((_,k) => inspect(data,selection,k))
+  radio.forEach((row,g) => row.forEach((b,c) => b.setAttribute('aria-pressed',selection[g] === c)))
+  const counts = {pass:0,alternate:0,conflict:0,unreachable:0}
+  tiles.forEach((b,k) => {
+    const cat = kind(k)
+    counts[cat]++
+    b.className = 'tile ' + cat
+    b.title = 'History ' + b.textContent + ' · ' + labels[cat]
+    b.setAttribute('aria-label',b.title)
+    b.setAttribute('aria-pressed',k === active)
+  })
+  byId('legend').innerHTML = Object.entries(counts).map(([key,n]) =>
+    '<span><i class="' + key + '"></i>' + labels[key] + ' (' + n + ')</span>').join('')
+  byId('score').textContent = counts.pass
+  byId('compact').textContent = counts.pass + ' / 32 covered · Best fixed plan ' + result.fixed + ' / 32'
+  const delta = result.fixed - counts.pass
+  byId('note').textContent = delta ? 'The best fixed archive covers ' + delta + ' more than your current plan.' :
+    'Your plan is optimal at ' + picker.value + '%. ' + (result.ties === 1 ? 'No other fixed plan matches it.' : result.ties + ' plans tie for the best coverage.')
+  byId('compare').innerHTML = [['Best fixed plan',result.fixed],['Plan with hindsight',result.adaptive],['Separate by check',result.separate]].map(([label,n]) =>
+    '<div><span>' + label + '</span><div class="track"><i style="width:' + (100*n/data.scenarios.length) + '%"></i></div><b>' + n + '</b></div>').join('')
+  byId('methodResult').textContent = 'At ' + picker.value + '%, choosing after the channel order is known covers ' + format(result.adaptive - result.fixed) + ' more than the best plan chosen in advance. Allowing a different plan for each check adds another ' + format(result.separate - result.adaptive) + ' that no single archive can cover.'
+  byId('conflict').disabled = counts.conflict === 0
+  byId('conflict').textContent = counts.conflict ? 'Find a conflict' : 'No conflicts'
+  showEvidence()
+}
+function save(name, text, type) {
+  const link = document.createElement('a')
+  const url = URL.createObjectURL(new Blob([text],{type}))
+  link.href = url
+  link.download = name
+  link.click()
+  setTimeout(() => URL.revokeObjectURL(url), 1000)
+}
+byId('download').onclick = () => {
+  const rows = [['history','bay_A','bay_B','bay_C','bay_D','bay_E','classification','passing_plans','scope','misses','checks','min_checks','limit_bps','result']]
+  details.forEach((checks,k) => checks.forEach(r => rows.push(['H'+data.scenarios[k].id,
+    ...selection.map((c,g) => data.groups[g].choices[c]),kind(k),result.scenarios[k].passing,
+    r.id,r.misses,r.checks,r.minChecks,r.limitBps,r.reason])))
+  save('archive-audit.csv',rows.map(row=>row.join(',')).join('\r\n')+'\r\n','text/csv;charset=utf-8')
+}
+byId('json').onclick = () => save('archive-case.json',JSON.stringify(data,null,2)+'\n','application/json')
+byId('opt').onclick = () => choose(result.bestPlan)
+byId('conflict').onclick = () => {
+  for (let j = 1; j <= tiles.length; j++) {
+    const k = (active+j)%tiles.length
+    if (kind(k) === 'conflict') return focusScenario(k)
+  }
+}
+byId('reset').onclick = () => {active = 8; threshold(8,true)}
+byId('jump').onclick = () => {threshold(8,true); focusScenario(8,true)}
+picker.oninput = () => threshold(Number(picker.value))
+threshold(8,true)
+
+</script>
+</body></html>

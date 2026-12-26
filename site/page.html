@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audit Reserve | Victor Odhiambo Adero</title>
+<meta name="description" content="Try an exact optimization experiment with 243 archive plans, 32 possible recorder histories and three audit requirements.">
+<meta name="author" content="Victor Odhiambo Adero">
+<style>/* STYLE */</style>
+</head>
+<body>
+<header><div class="width bar">
+  <a class="brand" href="#start"><svg width="34" height="35" viewBox="0 0 34 35" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.3"><path d="M2 21l15 8 15-8M2 15l15 8 15-8M2 9l15 8 15-8-15-7Z"/></g></svg>Audit Reserve</a>
+  <nav aria-label="Resources"><a href="#method">Method</a><a href="https://github.com/AderoVick/audit-retention-lab">Source ↗</a><button class="line" id="download">Export CSV ↓</button></nav>
+</div></header>
+<main class="width" id="start">
+  <div class="intro"><div><div class="meta"><i></i> Decision science &nbsp; / &nbsp; Synthetic experiment</div>
+  <h1>Which logs should you keep?</h1>
+  <p>Five test bays each have three shift logs. You can keep just one per bay. A migration scrambled the order of two recorder channels in each bay. Can your archive pass an audit before you know which order was right?</p></div></div>
+  <noscript>This experiment needs JavaScript. The repository includes a command-line version.</noscript>
+  <div class="grid">
+    <section class="panel controls">
+      <div class="flex"><h2>Archive plan</h2><button class="text" id="reset">Reset</button></div>
+      <p>Choose a shift for each bay.</p>
+      <div id="choices"></div>
+      <div class="rule">
+        <div class="flex"><label for="ceiling">Maximum miss rate</label><output for="ceiling" id="pct"></output></div>
+        <input type="range" id="ceiling" min="5" max="12" step="0.5" value="8">
+        <div class="flex small"><span>5%</span><span>12%</span></div>
+        <small>Each of three checks needs at least 90 readings and a miss rate at or below the limit.</small>
+      </div>
+      <div id="compact" aria-live="polite"></div>
+      <button id="opt" class="primary">Use best fixed plan <span>→</span></button>
+    </section>
+    <section class="panel map">
+      <div class="flex"><h2>Scenarios covered</h2><span class="small tag">243 plans evaluated</span></div>
+      <div class="summary">
+        <div class="big" aria-live="polite"><span id="score"></span><span class="outof"> / 32</span></div>
+        <p id="note"></p>
+      </div>
+      <div class="matrix" id="matrix" role="group" aria-label="Choose a possible recorder history"></div>
+      <div id="legend"></div>
+      <div class="comparison" id="compare"></div>
+      <p class="hint">Pick a tile to inspect the readings below. Counts describe possible histories, with no probabilities assigned.</p>
+    </section>
+  </div>
+  <section class="panel evidence" id="evidence">
+    <div class="flex"><h2>Scenario <span id="current"></span></h2><button class="line" id="conflict">Find a conflict</button></div>
+    <p>Each digit represents one bay, A through E. A 0 keeps the original channel order. A 1 swaps it.</p>
+    <div class="explain"><div>
+      <table><thead><tr><th>Check</th><th>Misses / readings</th><th>Rate</th><th>Result</th></tr></thead><tbody id="rates"></tbody></table>
+      <small>Decisions use exact fractions. Rates shown here are rounded.</small>
+    </div>
+    <div class="example"><h3 id="ex-title"></h3><p id="ex-body"></p><div id="examples"></div></div></div>
+  </section>
+  <section id="method" class="method">
+    <div><div class="meta">Research note &nbsp; / &nbsp; 01</div><h2>The value of waiting</h2>
+    <p id="methodResult"></p>
+    <p>Every plan is tested against the same 32 channel histories. The best fixed plan covers the most histories. With hindsight, you can choose one plan per history, but all three checks still have to use that same plan.</p></div>
+    <div>
+    <h3>What counts as a miss?</h3>
+    <p>A reading misses if it falls outside its instrument tolerance. This example simulates the counts directly. The slider sets the maximum allowed share of misses, pooled across bays for each check.</p>
+    <h3>What can go wrong?</h3>
+    <p>At the default 8% limit, scenario 01000 can pass pressure, temperature and vibration separately. None of the 243 plans passes all three together. <button id="jump" class="text">Inspect this conflict →</button></p>
+    <button id="json" class="line">Save current case as JSON ↓</button>
+    </div>
+  </section>
+</main>
+<footer><div class="width flex"><span>Victor Odhiambo Adero</span><a href="https://github.com/AderoVick/audit-retention-lab">Source ↗</a><a href="https://aderovick.github.io/">Research portfolio ↗</a></div></footer>
+<script>
+'use strict'
+const data = /* DATA */
+/* ENGINE */
+/* APP */
+</script>
+</body></html>
