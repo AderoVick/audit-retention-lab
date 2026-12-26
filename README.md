@@ -4,7 +4,7 @@
 
 An interactive decision experiment and an exact, dependency-free solver by [Victor Odhiambo Adero](https://aderovick.github.io/).
 
-**[Interactive lab file](docs/index.html)** · [Example data](docs/case.json) · [Study results](results/sensitivity.csv) · [Command-line tool](bin/audit.mjs)
+**[Launch the interactive lab](https://aderovick.github.io/audit-retention-lab/)** · [Example data](docs/case.json) · [Study results](results/sensitivity.csv) · [Command-line tool](bin/audit.mjs)
 
 Five industrial test bays generate morning, midday and evening logs. The archive has room for one log per bay. After a migration, each bay has two possible ways to match its recorder channels. A later audit must use the same five logs for pressure, temperature and vibration.
 
