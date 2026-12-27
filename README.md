@@ -6,6 +6,8 @@ An interactive decision experiment and an exact, dependency-free solver by [Vict
 
 **[Launch the interactive lab](https://aderovick.github.io/audit-retention-lab/)** · [Example data](docs/case.json) · [Study results](results/sensitivity.csv) · [Command-line tool](bin/audit.mjs)
 
+**Working paper:** [*Keep now or wait?*](https://aderovick.github.io/audit-reserve-paper/paper.html) reproduces this analysis and extends it ([PDF](https://aderovick.github.io/audit-reserve-paper/paper.pdf) · [DOI 10.5281/zenodo.25656701](https://doi.org/10.5281/zenodo.25656701) · [code](https://github.com/AderoVick/audit-reserve-paper)).
+
 Five industrial test bays generate morning, midday and evening logs. The archive has room for one log per bay. After a migration, each bay has two possible ways to match its recorder channels. A later audit must use the same five logs for pressure, temperature and vibration.
 
 In the example, selecting the logs immediately covers **9 of 32 possible histories**. Waiting until the recorder order is known lets the operator cover **23**. Allowing each check to pick its own logs would suggest **24**, even though the archive cannot hold those different selections.
@@ -93,3 +95,11 @@ Provide a local JSON file following [the example](docs/case.json). The CLI accep
 For each check, sum the misses M and readings N across selected logs. A check passes exactly when N ≥ minChecks and 10000 × M ≤ limitBps × N. Equality passes. The search uses integer comparisons and resolves ties in input order. Invalid or oversized cases cause an error. There is no silent approximation.
 
 With P plans, H histories, G groups and S scopes, enumeration takes O(PHGS) time. The solver caps P at 100,000 and PHGS at 25 million. It stores witness selections for inspection. Tests include a three-way conflict missed by pairwise checks and comparison with an independent exhaustive calculation on 64 small cases.
+
+## Working paper and citation
+
+The analysis is written up, reproduced and extended in a working paper:
+
+> Adero, V. O. (2026). *Keep now or wait? Reproducing and extending an exact analysis of which records to retain before a recording error is resolved.* Working paper. https://doi.org/10.5281/zenodo.25656701
+
+Read it at [aderovick.github.io/audit-reserve-paper](https://aderovick.github.io/audit-reserve-paper/paper.html). Its code and data are in [AderoVick/audit-reserve-paper](https://github.com/AderoVick/audit-reserve-paper).

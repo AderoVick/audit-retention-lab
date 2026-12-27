@@ -111,3 +111,4 @@ footer a{color:var(--bright)}
 #compact{display:none}
 @media(max-width:900px){#compact{display:block;font-weight:600;font-size:14px;margin:0 0 12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.paper-link a{color:var(--a);text-decoration:underline;text-underline-offset:3px}
